@@ -1,0 +1,246 @@
+{
+  "users": [
+    {
+      "username": "admin",
+      "displayName": "แอดมิน (เจ้าของบ้าน)",
+      "role": "admin",
+      "pinHash": "17ddb98b575d16ac242ebc7bc0474813aaaa021a31e0d1ab490986a4f7477d07"
+    },
+    {
+      "username": "member1",
+      "displayName": "สมาชิก 1",
+      "role": "member",
+      "pinHash": "b0a039c3c08ec5585548b9c20bfd2407512db972fdcb7e97624ae40605892691"
+    },
+    {
+      "username": "nongtup",
+      "displayName": "ทัพ",
+      "role": "member",
+      "pinHash": "70ec99094c37f07eb16be2ed1adb7b49f8f3a9d6c08b4a81b385a05bdb105857"
+    }
+  ],
+  "devices": {
+    "box-1": {
+      "id": "box-1",
+      "name": "กล่องชั้น 1",
+      "location": "ห้องนั่งเล่น",
+      "battery": 88,
+      "switchStates": {
+        "1": "ON",
+        "2": "ON",
+        "3": "ON"
+      },
+      "calibration": {
+        "1": {
+          "name": "ไฟหน้าห้อง",
+          "x": 20,
+          "y": 40,
+          "z": 12,
+          "offsetY": 10,
+          "force": 60
+        },
+        "2": {
+          "name": "ไฟกลางห้อง",
+          "x": 60,
+          "y": 40,
+          "z": 12,
+          "offsetY": 10,
+          "force": 60
+        },
+        "3": {
+          "name": "ไฟระเบียง",
+          "x": 100,
+          "y": 40,
+          "z": 12,
+          "offsetY": 10,
+          "force": 60
+        }
+      },
+      "schedules": []
+    },
+    "box-2": {
+      "id": "box-2",
+      "name": "กล่องชั้น 2",
+      "location": "ห้องนอนใหญ่",
+      "battery": 88,
+      "switchStates": {
+        "1": "OFF",
+        "2": "OFF",
+        "3": "OFF"
+      },
+      "calibration": {
+        "1": {
+          "name": "ไฟหน้าห้อง",
+          "x": 20,
+          "y": 40,
+          "z": 12,
+          "offsetY": 10,
+          "force": 60
+        },
+        "2": {
+          "name": "ไฟกลางห้อง",
+          "x": 60,
+          "y": 40,
+          "z": 12,
+          "offsetY": 10,
+          "force": 60
+        },
+        "3": {
+          "name": "ไฟระเบียง",
+          "x": 100,
+          "y": 40,
+          "z": 12,
+          "offsetY": 10,
+          "force": 60
+        }
+      },
+      "schedules": []
+    }
+  },
+  "activityLogs": [
+    {
+      "id": "1798472762560h987",
+      "time": "28/12/2569 22:46:02",
+      "username": "admin",
+      "deviceName": "กล่องชั้น 1",
+      "actionType": "SWITCH_ON",
+      "detail": "สั่ง ON ที่ \"ไฟระเบียง\" (X:100, Y:50)"
+    },
+    {
+      "id": "17984727602554v30",
+      "time": "28/12/2569 22:46:00",
+      "username": "admin",
+      "deviceName": "กล่องชั้น 1",
+      "actionType": "SWITCH_ON",
+      "detail": "สั่ง ON ที่ \"ไฟกลางห้อง\" (X:60, Y:50)"
+    },
+    {
+      "id": "1798472759543eybg",
+      "time": "28/12/2569 22:45:59",
+      "username": "admin",
+      "deviceName": "กล่องชั้น 1",
+      "actionType": "SWITCH_ON",
+      "detail": "สั่ง ON ที่ \"ไฟหน้าห้อง\" (X:20, Y:50)"
+    },
+    {
+      "id": "1798472742195csku",
+      "time": "28/12/2569 22:45:42",
+      "username": "member1",
+      "deviceName": "กล่องชั้น 2",
+      "actionType": "SWITCH_OFF",
+      "detail": "สั่ง OFF ที่ \"ไฟหน้าห้อง\" (X:20, Y:30)"
+    },
+    {
+      "id": "1798472740212tsz1",
+      "time": "28/12/2569 22:45:40",
+      "username": "member1",
+      "deviceName": "กล่องชั้น 2",
+      "actionType": "SWITCH_ON",
+      "detail": "สั่ง ON ที่ \"ไฟหน้าห้อง\" (X:20, Y:50)"
+    },
+    {
+      "id": "1798472691066tvsu",
+      "time": "28/12/2569 22:44:51",
+      "username": "admin",
+      "deviceName": "-",
+      "actionType": "LOGIN",
+      "detail": "เข้าสู่ระบบสำเร็จ"
+    },
+    {
+      "id": "1798472553985rh6l",
+      "time": "28/12/2569 22:42:33",
+      "username": "member1",
+      "deviceName": "กล่องชั้น 1",
+      "actionType": "SWITCH_OFF",
+      "detail": "สั่ง OFF ที่ \"ไฟกลางห้อง\" (X:60, Y:30)"
+    },
+    {
+      "id": "179847255284686k8",
+      "time": "28/12/2569 22:42:32",
+      "username": "member1",
+      "deviceName": "กล่องชั้น 1",
+      "actionType": "SWITCH_ON",
+      "detail": "สั่ง ON ที่ \"ไฟกลางห้อง\" (X:60, Y:50)"
+    },
+    {
+      "id": "17984725519540r6i",
+      "time": "28/12/2569 22:42:31",
+      "username": "member1",
+      "deviceName": "กล่องชั้น 1",
+      "actionType": "SWITCH_OFF",
+      "detail": "สั่ง OFF ที่ \"ไฟหน้าห้อง\" (X:20, Y:30)"
+    },
+    {
+      "id": "1798472550268mjel",
+      "time": "28/12/2569 22:42:30",
+      "username": "member1",
+      "deviceName": "กล่องชั้น 1",
+      "actionType": "SWITCH_ON",
+      "detail": "สั่ง ON ที่ \"ไฟหน้าห้อง\" (X:20, Y:50)"
+    },
+    {
+      "id": "1798472532252wmc0",
+      "time": "28/12/2569 22:42:12",
+      "username": "member1",
+      "deviceName": "-",
+      "actionType": "LOGIN",
+      "detail": "เข้าสู่ระบบสำเร็จ"
+    },
+    {
+      "id": "1798472511529kfo6",
+      "time": "28/12/2569 22:41:51",
+      "username": "member1",
+      "deviceName": "-",
+      "actionType": "LOGIN",
+      "detail": "เข้าสู่ระบบสำเร็จ"
+    },
+    {
+      "id": "17984724007505ths",
+      "time": "28/12/2569 22:40:00",
+      "username": "admin",
+      "deviceName": "กล่องชั้น 1",
+      "actionType": "SWITCH_OFF",
+      "detail": "สั่ง OFF ที่ \"ไฟหน้าห้อง\" (X:20, Y:30)"
+    },
+    {
+      "id": "1798472399843s7jq",
+      "time": "28/12/2569 22:39:59",
+      "username": "admin",
+      "deviceName": "กล่องชั้น 1",
+      "actionType": "SWITCH_ON",
+      "detail": "สั่ง ON ที่ \"ไฟหน้าห้อง\" (X:20, Y:50)"
+    },
+    {
+      "id": "1798472206099twng",
+      "time": "28/12/2569 22:36:46",
+      "username": "admin",
+      "deviceName": "-",
+      "actionType": "LOGIN",
+      "detail": "เข้าสู่ระบบสำเร็จ"
+    },
+    {
+      "id": "1798472092080o1m7",
+      "time": "28/12/2569 22:34:52",
+      "username": "nongtup",
+      "deviceName": "-",
+      "actionType": "LOGIN",
+      "detail": "เข้าสู่ระบบสำเร็จ"
+    },
+    {
+      "id": "1798472062577c0nf",
+      "time": "28/12/2569 22:34:22",
+      "username": "admin",
+      "deviceName": "-",
+      "actionType": "USER_ADD",
+      "detail": "เพิ่มบัญชี nongtup (member)"
+    },
+    {
+      "id": "1798472012272x9zz",
+      "time": "28/12/2569 22:33:32",
+      "username": "admin",
+      "deviceName": "-",
+      "actionType": "LOGIN",
+      "detail": "เข้าสู่ระบบสำเร็จ"
+    }
+  ]
+}
