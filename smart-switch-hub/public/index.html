@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Smart Switch Box</title>
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#ff6b35" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-grad: radial-gradient(circle at top right, #fff1ec 0%, #f1f5f9 50%, #e2e8f0 100%);
+      --card: rgba(255, 255, 255, 0.92);
+      --text: #0f172a;
+      --muted: #64748b;
+      --accent: #ff6b35;
+      --on: #10b981;
+      --off-bg: #e2e8f0;
+      --danger: #ef4444;
+      --danger-soft: #fef2f2;
+      --border: rgba(148, 163, 184, 0.25);
+      --shadow-sm: 0 2px 10px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; font-family: 'Inter', 'Noto Sans Thai', system-ui, sans-serif; -webkit-tap-highlight-color: transparent; }
+    body { margin: 0; background: var(--bg-grad); color: var(--text); min-height: 100vh; display: flex; justify-content: center; padding: 20px 16px 36px; }
+    .container { width: 100%; max-width: 440px; }
+    .hidden { display: none !important; }
+
+    .card { background: var(--card); backdrop-filter: blur(12px); border-radius: 22px; padding: 22px; box-shadow: var(--shadow-md); border: 1px solid #fff; margin-bottom: 14px; }
+    .login-card { margin-top: 8vh; text-align: center; padding: 32px 24px; }
+    .brand-icon { width: 62px; height: 62px; margin: 0 auto 14px; border-radius: 18px; background: linear-gradient(135deg, #ff7e47, #ff5520); display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 22px rgba(255, 107, 53, 0.3); color: #fff; font-size: 1.8rem; }
+    h1 { margin: 0; font-size: 1.4rem; font-weight: 700; }
+    .subtitle { margin: 6px 0 20px; color: var(--muted); font-size: 0.88rem; }
+
+    label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; text-align: left; }
+    input[type="text"], input[type="password"], input[type="time"], input[type="number"], select {
+      width: 100%; padding: 11px 12px; border: 1.5px solid var(--border); border-radius: 12px; font-size: 0.9rem; background: #f8fafc; color: var(--text); outline: none; margin-bottom: 10px;
+    }
+    input:focus, select:focus { background: #fff; border-color: var(--accent); }
+    input:disabled, select:disabled { opacity: 0.65; cursor: not-allowed; }
+    .pin-input { text-align: center; font-size: 1.4rem; letter-spacing: 0.45rem; }
+
+    .btn-primary { width: 100%; padding: 12px; border: none; border-radius: 14px; background: linear-gradient(135deg, #ff7a45, #ff5a26); color: #fff; font-size: 0.92rem; font-weight: 600; cursor: pointer; box-shadow: 0 6px 16px rgba(255, 107, 53, 0.25); }
+    .btn-primary:active { transform: scale(0.98); }
+    .btn-ghost { background: rgba(255,255,255,0.88); border: 1px solid #fff; padding: 7px 12px; border-radius: 12px; font-size: 0.78rem; font-weight: 600; color: var(--muted); cursor: pointer; box-shadow: var(--shadow-sm); }
+    .btn-del { background: var(--danger-soft); color: var(--danger); border: none; padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .btn-sub { background: #eff6ff; color: #2563eb; border: none; padding: 6px 10px; border-radius: 8px; font-size: 0.76rem; font-weight: 600; cursor: pointer; }
+    .error { color: var(--danger); font-size: 0.84rem; margin-top: 10px; min-height: 1.2em; }
+
+    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; gap: 8px; }
+    .user-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.85); padding: 5px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; border: 1px solid #fff; margin-top: 4px; }
+    .dot-green { width: 8px; height: 8px; border-radius: 50%; background: var(--on); }
+    .role-tag { font-size: 0.68rem; padding: 2px 7px; border-radius: 999px; background: #fff1ec; color: var(--accent); font-weight: 700; text-transform: uppercase; }
+    .role-tag.member { background: #e2e8f0; color: #475569; }
+
+    .menu-grid { display: grid; gap: 12px; }
+    .menu-card { display: flex; align-items: center; gap: 14px; background: var(--card); border: 1px solid #fff; border-radius: 20px; padding: 17px; cursor: pointer; box-shadow: var(--shadow-sm); text-align: left; }
+    .menu-card:active { transform: scale(0.98); }
+    .menu-icon { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; background: #fff1ec; font-size: 1.25rem; flex-shrink: 0; }
+    .menu-icon.blue { background: #eff6ff; }
+    .menu-icon.purple { background: #f5f3ff; }
+    .menu-icon.green { background: #ecfdf5; }
+    .menu-card h2 { margin: 0 0 3px; font-size: 1rem; color: var(--text); }
+    .menu-card p { margin: 0; font-size: 0.78rem; color: var(--muted); }
+
+    .device-item { display: flex; justify-content: space-between; align-items: center; background: var(--card); border: 1px solid #fff; border-radius: 18px; padding: 15px; margin-bottom: 10px; box-shadow: var(--shadow-sm); gap: 8px; }
+    .device-info { flex: 1; cursor: pointer; }
+    .device-info h3 { margin: 0 0 3px; font-size: 1rem; }
+    .device-info p { margin: 0; font-size: 0.76rem; color: var(--muted); }
+    .pill { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #e2e8f0; color: #475569; white-space: nowrap; }
+    .pill.active { background: #ecfdf5; color: #059669; }
+
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; background: rgba(226,232,240,0.75); padding: 5px; border-radius: 15px; margin-bottom: 16px; }
+    .tab-btn { padding: 9px 4px; border: none; border-radius: 11px; background: transparent; color: var(--muted); font-weight: 600; font-size: 0.84rem; cursor: pointer; }
+    .tab-btn.active { background: #fff; color: var(--accent); box-shadow: 0 3px 8px rgba(15,23,42,0.08); }
+
+    .switch-item { background: var(--card); border: 1px solid #fff; border-radius: 18px; padding: 15px 16px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; box-shadow: var(--shadow-sm); }
+    .switch-item h2 { margin: 0 0 3px; font-size: 1rem; }
+    .switch-status { margin: 0; font-size: 0.76rem; color: var(--muted); }
+    .toggle-btn { min-width: 76px; height: 38px; border: none; border-radius: 999px; font-weight: 700; font-size: 0.8rem; cursor: pointer; }
+    .toggle-btn.off { background: var(--off-bg); color: #475569; }
+    .toggle-btn.on { background: linear-gradient(135deg, #10b981, #059669); color: #fff; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-item { display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; background: var(--card); border-radius: 14px; margin-bottom: 8px; font-size: 0.86rem; box-shadow: var(--shadow-sm); gap: 8px; }
+    .actions { display: flex; gap: 6px; flex-shrink: 0; }
+
+    .log-item { background: var(--card); border-radius: 16px; padding: 13px 15px; margin-bottom: 9px; box-shadow: var(--shadow-sm); border-left: 4px solid var(--accent); }
+    .log-top { display: flex; justify-content: space-between; font-size: 0.75rem; color: var(--muted); margin-bottom: 4px; }
+    .log-user { font-weight: 700; color: var(--text); }
+    .log-detail { font-size: 0.85rem; color: var(--text); }
+    .footer-note { margin-top: 10px; text-align: center; font-size: 0.75rem; color: var(--muted); }
+    .readonly-note { background: #fef3c7; color: #92400e; padding: 8px 12px; border-radius: 10px; font-size: 0.78rem; margin-bottom: 12px; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- 1. Login View -->
+    <section id="view-login" class="card login-card">
+      <div class="brand-icon">⚡</div>
+      <h1>Smart Switch Box</h1>
+      <p class="subtitle">ตัวอย่าง: <b>admin</b> (PIN: 1234) หรือ <b>member1</b> (PIN: 5678)</p>
+      <form id="loginForm">
+        <label>ชื่อผู้ใช้ (Username)</label>
+        <input id="usernameInput" type="text" placeholder="เช่น admin" required autocomplete="username" />
+        <label>รหัส PIN</label>
+        <input id="pinInput" class="pin-input" type="password" inputmode="numeric" maxlength="6" placeholder="••••" required />
+        <button type="submit" class="btn-primary">เข้าสู่ระบบ</button>
+        <div id="loginError" class="error"></div>
+      </form>
+    </section>
+
+    <!-- 2. Main Menu View -->
+    <section id="view-menu" class="hidden">
+      <div class="topbar">
+        <div>
+          <h1>เมนูหลัก</h1>
+          <div class="user-badge">
+            <span class="dot-green"></span>
+            <span id="menuUserText">ผู้ใช้</span>
+            <span id="menuRoleTag" class="role-tag">admin</span>
+          </div>
+        </div>
+        <button class="btn-ghost" onclick="logout()">ออก</button>
+      </div>
+
+      <div class="menu-grid">
+        <button class="menu-card" onclick="openDevices()">
+          <div class="menu-icon">🔌</div>
+          <div>
+            <h2>ใช้งานระบบ</h2>
+            <p>เลือกกล่องสวิตช์ที่ต้องการควบคุม ตั้งเวลา และ Calibrate</p>
+          </div>
+        </button>
+
+        <button class="menu-card" onclick="openLogs()">
+          <div class="menu-icon blue">📋</div>
+          <div>
+            <h2>ดูประวัติการใช้งาน</h2>
+            <p id="menuLogDesc">ตรวจสอบว่า User คนไหนสั่งเปิด–ปิดหรือแก้ค่าอะไร</p>
+          </div>
+        </button>
+
+        <button id="menuUsersBtn" class="menu-card hidden" onclick="openUsers()">
+          <div class="menu-icon purple">👥</div>
+          <div>
+            <h2>จัดการสมาชิก (Admin)</h2>
+            <p>เพิ่ม / ลบ Member และรีเซ็ตรหัส PIN</p>
+          </div>
+        </button>
+
+        <button class="menu-card" onclick="openMyPin()">
+          <div class="menu-icon green">🔑</div>
+          <div>
+            <h2>เปลี่ยนรหัส PIN ของฉัน</h2>
+            <p>อัปเดตรหัสผ่านสำหรับการเข้าสู่ระบบ</p>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- 3. Select Device View -->
+    <section id="view-devices" class="hidden">
+      <div class="topbar">
+        <button class="btn-ghost" onclick="showView('menu')">← เมนูหลัก</button>
+        <h1 style="font-size:1.15rem;">เลือกเครื่อง</h1>
+        <span style="width:60px;"></span>
+      </div>
+
+      <div id="deviceList"></div>
+
+      <div id="addDeviceCard" class="card hidden" style="margin-top:16px;">
+        <h3 style="margin:0 0 10px; font-size:0.92rem;">+ เพิ่มกล่องสวิตช์ใหม่ (Admin)</h3>
+        <div class="form-row">
+          <input type="text" id="newDevName" placeholder="ชื่อเครื่อง (เช่น กล่องชั้น 3)" />
+          <input type="text" id="newDevLoc" placeholder="ห้อง/ตำแหน่ง" />
+        </div>
+        <button class="btn-primary" onclick="addDevice()">เพิ่มเครื่อง</button>
+      </div>
+    </section>
+
+    <!-- 4. Device Control View -->
+    <section id="view-control" class="hidden">
+      <div class="topbar">
+        <button class="btn-ghost" onclick="openDevices()">← เลือกเครื่อง</button>
+        <div style="text-align:center;">
+          <strong id="activeDevTitle" style="font-size:1rem;">กล่องสวิตช์</strong><br>
+          <span id="batteryText" style="font-size:0.74rem; color:var(--muted);">แบต --%</span>
+        </div>
+        <span style="width:68px;"></span>
+      </div>
+
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('control', this)">ควบคุม</button>
+        <button class="tab-btn" onclick="switchTab('schedule', this)">ตั้งเวลา</button>
+        <button class="tab-btn" onclick="switchTab('calib', this)">Calibration</button>
+      </div>
+
+      <div id="tab-control">
+        <div id="switchList"></div>
+      </div>
+
+      <div id="tab-schedule" class="hidden">
+        <div class="card">
+          <div class="form-row">
+            <div><label>สวิตช์</label><select id="schedSwitch"><option value="1">สวิตช์ 1</option><option value="2">สวิตช์ 2</option><option value="3">สวิตช์ 3</option></select></div>
+            <div><label>คำสั่ง</label><select id="schedAction"><option value="ON">เปิด (ON)</option><option value="OFF">ปิด (OFF)</option></select></div>
+          </div>
+          <label>เวลา</label>
+          <input type="time" id="schedTime" value="18:00" />
+          <button class="btn-primary" onclick="addSchedule()">+ เพิ่มตารางเวลา</button>
+        </div>
+        <div id="scheduleList"></div>
+      </div>
+
+      <div id="tab-calib" class="hidden">
+        <div class="card">
+          <div id="calibReadonlyNote" class="readonly-note hidden">โหมดดูอย่างเดียว (เฉพาะ Admin ที่แก้ไข Calibration ได้)</div>
+          <label>เลือกปุ่ม</label>
+          <select id="calibSwitch" onchange="loadCalibInputs()">
+            <option value="1">สวิตช์ 1</option>
+            <option value="2">สวิตช์ 2</option>
+            <option value="3">สวิตช์ 3</option>
+          </select>
+          <label>ชื่อสวิตช์ / ชื่อห้อง</label>
+          <input type="text" id="calibName" maxlength="30" placeholder="เช่น ไฟห้องนอน" />
+          <div class="form-row">
+            <div><label>แกน X (0–120)</label><input type="number" id="calibX" /></div>
+            <div><label>แกน Y (0–80)</label><input type="number" id="calibY" /></div>
+          </div>
+          <div class="form-row">
+            <div><label>Offset Y (±mm)</label><input type="number" id="calibOffsetY" /></div>
+            <div><label>แกน Z (0–25)</label><input type="number" id="calibZ" /></div>
+          </div>
+          <label>แรงกด (10–100%)</label>
+          <input type="number" id="calibForce" />
+          <p id="offsetPreview" class="footer-note"></p>
+          <button id="saveCalibBtn" class="btn-primary" onclick="saveCalibration()">บันทึกชื่อและค่า Calibration</button>
+          <div id="calibMsg" style="margin-top:8px; text-align:center; font-size:0.8rem; color:var(--on); font-weight:600;"></div>
+        </div>
+      </div>
+      <p class="footer-note" id="connectionNote">กำลังตรวจสอบการเชื่อมต่อ...</p>
+    </section>
+
+    <!-- 5. Activity Logs View -->
+    <section id="view-logs" class="hidden">
+      <div class="topbar">
+        <button class="btn-ghost" onclick="showView('menu')">← เมนูหลัก</button>
+        <h1 style="font-size:1.15rem;">ประวัติการใช้งาน</h1>
+        <button class="btn-ghost" onclick="fetchLogs()">รีเฟรช</button>
+      </div>
+      <div id="logList"></div>
+    </section>
+
+    <!-- 6. Admin: Manage Users View -->
+    <section id="view-users" class="hidden">
+      <div class="topbar">
+        <button class="btn-ghost" onclick="showView('menu')">← เมนูหลัก</button>
+        <h1 style="font-size:1.15rem;">จัดการสมาชิก</h1>
+        <span style="width:60px;"></span>
+      </div>
+
+      <div id="userList"></div>
+
+      <div class="card" style="margin-top:16px;">
+        <h3 style="margin:0 0 10px; font-size:0.92rem;">+ เพิ่มสมาชิกใหม่</h3>
+        <div class="form-row">
+          <div><label>Username (a-z, 0-9)</label><input type="text" id="newUser" placeholder="member2" /></div>
+          <div><label>ชื่อที่แสดง</label><input type="text" id="newDisplay" placeholder="เช่น น้องชาย" /></div>
+        </div>
+        <div class="form-row">
+          <div><label>รหัส PIN (4–6 หลัก)</label><input type="text" id="newPin" inputmode="numeric" maxlength="6" placeholder="1234" /></div>
+          <div>
+            <label>สิทธิ์ (Role)</label>
+            <select id="newRole">
+              <option value="member">Member (สมาชิก)</option>
+              <option value="admin">Admin (แอดมิน)</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" onclick="addUser()">สร้างบัญชี</button>
+        <div id="userMsg" class="footer-note" style="font-weight:600;"></div>
+      </div>
+    </section>
+
+    <!-- 7. Change My PIN View -->
+    <section id="view-mypin" class="hidden">
+      <div class="topbar">
+        <button class="btn-ghost" onclick="showView('menu')">← เมนูหลัก</button>
+        <h1 style="font-size:1.15rem;">เปลี่ยนรหัส PIN</h1>
+        <span style="width:60px;"></span>
+      </div>
+      <div class="card">
+        <label>รหัส PIN เดิม</label>
+        <input type="password" id="myOldPin" class="pin-input" inputmode="numeric" maxlength="6" placeholder="••••" />
+        <label>รหัส PIN ใหม่ (4–6 หลัก)</label>
+        <input type="password" id="myNewPin" class="pin-input" inputmode="numeric" maxlength="6" placeholder="••••" />
+        <button class="btn-primary" onclick="changeMyPin()">บันทึก PIN ใหม่</button>
+        <div id="myPinMsg" class="footer-note" style="font-weight:600;"></div>
+      </div>
+    </section>
+
+  </div>
+
+  <script src="/app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
